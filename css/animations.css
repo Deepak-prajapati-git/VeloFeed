@@ -1,0 +1,232 @@
+/* =============================================================
+   VeloFeed — animations.css
+   SVG animations, keyframes, micro-animations
+   ============================================================= */
+
+/* ─── Keyframes ───────────────────────────────────────────────── */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes dash-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes checkmark {
+  0%   { stroke-dashoffset: 60; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes routeFlow {
+  0%   { stroke-dashoffset: 200; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+@keyframes numberRise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes borderGlow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50%       { box-shadow: 0 0 0 6px transparent; }
+}
+
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40%           { transform: scale(1); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes progressFill {
+  from { width: 0%; }
+  to   { width: var(--fill-target, 70%); }
+}
+
+/* ─── Utility Animation Classes ──────────────────────────────── */
+.anim-fade-in       { animation: fadeIn 400ms ease both; }
+.anim-fade-in-scale { animation: fadeInScale 350ms ease both; }
+.anim-fade-in-left  { animation: fadeInLeft 350ms ease both; }
+.anim-slide-in      { animation: slideIn 350ms ease both; }
+
+.anim-delay-1 { animation-delay: 60ms; }
+.anim-delay-2 { animation-delay: 120ms; }
+.anim-delay-3 { animation-delay: 180ms; }
+.anim-delay-4 { animation-delay: 240ms; }
+.anim-delay-5 { animation-delay: 300ms; }
+
+/* ─── SVG Spinner ────────────────────────────────────────────── */
+.svg-spinner {
+  animation: spin 900ms linear infinite;
+  transform-origin: center;
+}
+.svg-spinner circle {
+  stroke: var(--accent);
+  stroke-dasharray: 80;
+  stroke-dashoffset: 20;
+  stroke-linecap: round;
+}
+
+/* ─── Animated Checkmark ─────────────────────────────────────── */
+.svg-check polyline,
+.svg-check path {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: checkmark 500ms cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+/* ─── Pulse dot (status indicator) ──────────────────────────── */
+.status-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+}
+.status-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.3;
+  animation: ping 1.5s cubic-bezier(0,0,0.2,1) infinite;
+}
+.status-dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: background var(--transition-base);
+}
+
+.status-dot.available { color: var(--status-available); }
+.status-dot.reserved  { color: var(--status-reserved); }
+.status-dot.collected { color: var(--status-collected); }
+.status-dot.urgent    { color: var(--status-urgent); }
+.status-dot.transit   { color: var(--status-transit); }
+.status-dot.collected::before { animation: none; opacity: 0; }
+
+/* ─── Route SVG animation ────────────────────────────────────── */
+.route-path {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: routeFlow 1.8s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+/* ─── Skeleton shimmer ───────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 0%,
+    var(--border-subtle) 50%,
+    var(--bg-elevated) 100%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Page transition ────────────────────────────────────────── */
+.page-enter {
+  animation: fadeInScale 320ms cubic-bezier(0.2,0,0,1) both;
+}
+
+/* ─── Hover lift utility ─────────────────────────────────────── */
+.hover-lift {
+  transition: transform var(--transition-base), box-shadow var(--transition-base) !important;
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ─── Dot loader ─────────────────────────────────────────────── */
+.dot-loader {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.dot-loader span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: dotBounce 1.2s infinite ease-in-out;
+}
+.dot-loader span:nth-child(1) { animation-delay: 0s; }
+.dot-loader span:nth-child(2) { animation-delay: 0.18s; }
+.dot-loader span:nth-child(3) { animation-delay: 0.36s; }
+
+/* ─── Progress bar ────────────────────────────────────────────── */
+.progress-bar {
+  height: 4px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.progress-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  border-radius: var(--radius-pill);
+  animation: progressFill 1.2s cubic-bezier(0.4,0,0.2,1) forwards;
+  animation-delay: 200ms;
+}
+
+/* ─── Number counter animation ───────────────────────────────── */
+.counter-value { animation: numberRise 600ms cubic-bezier(0.2,0,0,1) both; }
+
+/* ─── Glow pulse on accent elements ─────────────────────────── */
+.glow-pulse { animation: borderGlow 2.5s ease-in-out infinite; }
+
+/* ─── Toast slide ────────────────────────────────────────────── */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(100%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(110%); }
+}
+.toast-enter { animation: toastIn  300ms cubic-bezier(0.2,0,0,1) forwards; }
+.toast-leave { animation: toastOut 250ms cubic-bezier(0.4,0,1,1) forwards; }
